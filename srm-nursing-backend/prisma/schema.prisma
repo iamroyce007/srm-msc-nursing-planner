@@ -1,0 +1,232 @@
+// datasource config
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// generator config
+generator client {
+  provider = "prisma-client-js"
+}
+
+// User model for portal sign-in credentials
+model User {
+  id            String      @id @default(uuid())
+  email         String      @unique
+  passwordHash  String
+  name          String
+  role          UserRole    @default(STUDENT)
+  isActive      Boolean     @default(true)
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  
+  // Relations
+  profile       Profile?
+  student       Student?
+  faculty       Faculty?
+  auditLogs     AuditLog[]
+  notifications Notification[]
+}
+
+enum UserRole {
+  SUPER_ADMIN
+  PRINCIPAL
+  VICE_PRINCIPAL
+  HOD
+  FACULTY
+  CLINICAL_INSTRUCTOR
+  STUDENT
+}
+
+// Extended Profile metadata
+model Profile {
+  id          String    @id @default(uuid())
+  userId      String    @unique
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  phoneNumber String?
+  avatarUrl   String?
+  gender      String
+  dateOfBirth DateTime
+  address     String?
+}
+
+// Student Entity
+model Student {
+  id              String             @id @default(uuid())
+  userId          String             @unique
+  user            User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  rollNumber      String             @unique
+  batchYear       String             
+  specialization  String             
+  academicYear    String             @default("1st Year M.Sc.")
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+  
+  // Relations
+  attendance      Attendance[]
+  competencies    StudentCompetency[]
+  dissertation    Dissertation?
+  schedules       RotationSchedule[]
+}
+
+// Faculty Entity
+model Faculty {
+  id             String             @id @default(uuid())
+  userId         String             @unique
+  user           User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  departmentId   String
+  department     Department         @relation(fields: [departmentId], references: [id])
+  specialization String
+  workloadLimit  Int                @default(100) 
+  isAvailable    Boolean            @default(true)
+  
+  // Relations
+  clinicalWards  ClinicalArea[]     
+  dissertations  Dissertation[]     
+}
+
+// Academic Departments
+model Department {
+  id        String    @id @default(uuid())
+  name      String    @unique 
+  faculty   Faculty[]
+}
+
+// Hospital affiliations
+model Hospital {
+  id            String         @id @default(uuid())
+  name          String         @unique 
+  address       String
+  clinicalAreas ClinicalArea[]
+}
+
+// Clinical Ward area setups
+model ClinicalArea {
+  id           String             @id @default(uuid())
+  name         String             
+  code         String             @unique 
+  capacity     Int                @default(5) 
+  hospitalId   String
+  hospital     Hospital           @relation(fields: [hospitalId], references: [id])
+  supervisorId String?
+  supervisor   Faculty?           @relation(fields: [supervisorId], references: [id], onDelete: SetNull)
+  
+  // Relations
+  schedules    RotationSchedule[]
+}
+
+// Master rotation program parameters
+model RotationPlan {
+  id           String             @id @default(uuid())
+  academicYear String             @unique 
+  batchName    String             
+  isApproved   Boolean            @default(false)
+  createdAt    DateTime           @default(now())
+  
+  schedules    RotationSchedule[]
+}
+
+// Individual student weekly assignments
+model RotationSchedule {
+  id             String       @id @default(uuid())
+  studentId      String
+  student        Student      @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  clinicalAreaId String
+  clinicalArea   ClinicalArea @relation(fields: [clinicalAreaId], references: [id])
+  planId         String
+  plan           RotationPlan @relation(fields: [planId], references: [id], onDelete: Cascade)
+  startWeekDate  DateTime     
+  endWeekDate    DateTime     
+  
+  @@unique([studentId, startWeekDate]) 
+  @@index([startWeekDate, endWeekDate])
+}
+
+// Daily Attendance Records
+model Attendance {
+  id          String   @id @default(uuid())
+  studentId   String
+  student     Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  date        DateTime
+  isPresent   Boolean
+  markedById  String   
+  remarks     String?
+  
+  @@unique([studentId, date])
+  @@index([date])
+}
+
+// Competency Skills Catalog
+model Competency {
+  id          String              @id @default(uuid())
+  name        String              @unique
+  description String?
+  category    String              
+  students    StudentCompetency[]
+}
+
+// Student competency checklists progress
+model StudentCompetency {
+  id            String      @id @default(uuid())
+  studentId     String
+  student       Student     @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  competencyId  String
+  competency    Competency  @relation(fields: [competencyId], references: [id], onDelete: Cascade)
+  status        CompStatus  @default(PENDING)
+  evaluatedById String?
+  remarks       String?
+  updatedAt     DateTime    @updatedAt
+  
+  @@unique([studentId, competencyId])
+}
+
+enum CompStatus {
+  PENDING
+  COMPLETED
+  NEEDS_IMPROVEMENT
+}
+
+// Dissertation / Thesis tracker
+model Dissertation {
+  id             String    @id @default(uuid())
+  studentId      String    @unique
+  student        Student   @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  topic          String
+  guideId        String?
+  guide          Faculty?  @relation(fields: [guideId], references: [id], onDelete: SetNull)
+  currentStage   ThesisStage @default(PROPOSAL_SUBMISSION)
+  submissionUrl  String?   
+  isApproved     Boolean   @default(false)
+  updatedAt      DateTime  @updatedAt
+}
+
+enum ThesisStage {
+  PROPOSAL_SUBMISSION
+  ETHICAL_APPROVAL
+  DATA_COLLECTION
+  DATA_ANALYSIS
+  REPORT_WRITING
+  COMPLETED
+}
+
+// In-app Notifications logs
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  message   String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+// Security Audit logging
+model AuditLog {
+  id        String   @id @default(uuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action    String   
+  ipAddress String
+  userAgent String
+  timestamp DateTime @default(now())
+}

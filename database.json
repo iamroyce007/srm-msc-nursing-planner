@@ -1,0 +1,610 @@
+{
+  "students": [
+    {
+      "roll": "M26N01",
+      "name": "Ananya Iyer",
+      "posting": "Medical Ward",
+      "attendance": 92,
+      "competency": 85,
+      "dissertation": "Ethical Approval",
+      "checkedSkills": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "roll": "M26N02",
+      "name": "Bincy Thomas",
+      "posting": "Surgical Ward",
+      "attendance": 88,
+      "competency": 80,
+      "dissertation": "Proposal Submission",
+      "checkedSkills": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        9
+      ]
+    },
+    {
+      "roll": "M26N03",
+      "name": "Christina John",
+      "posting": "ICU",
+      "attendance": 94,
+      "competency": 90,
+      "dissertation": "Data Collection",
+      "checkedSkills": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "roll": "M26N04",
+      "name": "Deepa Nair",
+      "posting": "ICU",
+      "attendance": 76,
+      "competency": 65,
+      "dissertation": "Proposal Submission",
+      "checkedSkills": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "roll": "M26N05",
+      "name": "Elsa Kurian",
+      "posting": "Community Health",
+      "attendance": 90,
+      "competency": 78,
+      "dissertation": "Data Collection",
+      "checkedSkills": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        8
+      ]
+    },
+    {
+      "roll": "M26N06",
+      "name": "Fathima Beevi",
+      "posting": "Maternity",
+      "attendance": 85,
+      "competency": 74,
+      "dissertation": "Ethical Approval",
+      "checkedSkills": [
+        1,
+        2,
+        3,
+        4,
+        8,
+        9
+      ]
+    },
+    {
+      "roll": "M26N07",
+      "name": "Grace Mary",
+      "posting": "Specialty Area",
+      "attendance": 91,
+      "competency": 82,
+      "dissertation": "Proposal Submission",
+      "checkedSkills": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        9,
+        10
+      ]
+    },
+    {
+      "roll": "M26N08",
+      "name": "Haritha Pillai",
+      "posting": "Research",
+      "attendance": 89,
+      "competency": 70,
+      "dissertation": "Proposal Submission",
+      "checkedSkills": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "roll": "M26N09",
+      "name": "Jasmin Shaji",
+      "posting": "Medical Ward",
+      "attendance": 95,
+      "competency": 87,
+      "dissertation": "Data Analysis",
+      "checkedSkills": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "roll": "M26N10",
+      "name": "Kavya Madhavan",
+      "posting": "Surgical Ward",
+      "attendance": 84,
+      "competency": 72,
+      "dissertation": "Ethical Approval",
+      "checkedSkills": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "roll": "M26N11",
+      "name": "Linta Varghese",
+      "posting": "ICU",
+      "attendance": 93,
+      "competency": 88,
+      "dissertation": "Report Writing",
+      "checkedSkills": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "roll": "M26N12",
+      "name": "Merlin Joy",
+      "posting": "Medical Ward",
+      "attendance": 72,
+      "competency": 60,
+      "dissertation": "Proposal Submission",
+      "checkedSkills": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "roll": "M26N13",
+      "name": "Neethu Satheesh",
+      "posting": "Community Health",
+      "attendance": 91,
+      "competency": 81,
+      "dissertation": "Data Collection",
+      "checkedSkills": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "roll": "M26N14",
+      "name": "Omana K.P.",
+      "posting": "Maternity",
+      "attendance": 87,
+      "competency": 79,
+      "dissertation": "Ethical Approval",
+      "checkedSkills": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "roll": "M26N15",
+      "name": "Priya Sundar",
+      "posting": "Specialty Area",
+      "attendance": 96,
+      "competency": 92,
+      "dissertation": "Report Writing",
+      "checkedSkills": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "roll": "M26N16",
+      "name": "Raji Prasad",
+      "posting": "Research",
+      "attendance": 82,
+      "competency": 75,
+      "dissertation": "Proposal Submission",
+      "checkedSkills": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "roll": "M26N17",
+      "name": "Sherin Mathew",
+      "posting": "Teaching Practice",
+      "attendance": 86,
+      "competency": 73,
+      "dissertation": "Proposal Submission",
+      "checkedSkills": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "roll": "M26N18",
+      "name": "Tessy George",
+      "posting": "Medical Ward",
+      "attendance": 90,
+      "competency": 83,
+      "dissertation": "Data Collection",
+      "checkedSkills": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "roll": "M26N19",
+      "name": "Uma Maheshwari",
+      "posting": "Maternity",
+      "attendance": 79,
+      "competency": 66,
+      "dissertation": "Proposal Submission",
+      "checkedSkills": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "roll": "M26N20",
+      "name": "Viji Wilson",
+      "posting": "Surgical Ward",
+      "attendance": 92,
+      "competency": 84,
+      "dissertation": "Ethical Approval",
+      "checkedSkills": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "roll": "M26N21",
+      "name": "Vineetha K.",
+      "posting": "ICU",
+      "attendance": 91,
+      "competency": 77,
+      "dissertation": "Proposal Submission",
+      "checkedSkills": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "roll": "M26N22",
+      "name": "Winnie Paul",
+      "posting": "Community Health",
+      "attendance": 88,
+      "competency": 80,
+      "dissertation": "Data Analysis",
+      "checkedSkills": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "roll": "M26N23",
+      "name": "Yamuna S.",
+      "posting": "Specialty Area",
+      "attendance": 85,
+      "competency": 72,
+      "dissertation": "Proposal Submission",
+      "checkedSkills": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "roll": "M26N24",
+      "name": "Zeba Parveen",
+      "posting": "Research",
+      "attendance": 94,
+      "competency": 89,
+      "dissertation": "Ethical Approval",
+      "checkedSkills": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "roll": "M26N25",
+      "name": "Amrutha Vyas",
+      "posting": "Teaching Practice",
+      "attendance": 83,
+      "competency": 64,
+      "dissertation": "Proposal Submission",
+      "checkedSkills": [
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  ],
+  "faculty": [
+    {
+      "name": "Dr. Sudha G.",
+      "specialization": "Medical Surgical Nursing",
+      "assigned": "Medical Ward",
+      "workload": 73
+    },
+    {
+      "name": "Prof. Ananya R.",
+      "specialization": "Community Health Nursing",
+      "assigned": "Community Health",
+      "workload": 83
+    },
+    {
+      "name": "Mrs. Priya M.",
+      "specialization": "Obstetrics & Gynecology",
+      "assigned": "Maternity",
+      "workload": 82
+    },
+    {
+      "name": "Dr. Sandeep K.",
+      "specialization": "Critical Care Nursing",
+      "assigned": "ICU",
+      "workload": 85
+    },
+    {
+      "name": "Mrs. Latha V.",
+      "specialization": "Mental Health Nursing",
+      "assigned": "Specialty Area",
+      "workload": 77
+    },
+    {
+      "name": "Dr. Rosemary J.",
+      "specialization": "Nursing Research & Stats",
+      "assigned": "Research",
+      "workload": 71
+    },
+    {
+      "name": "Prof. Dennis A.",
+      "specialization": "Pediatric Nursing",
+      "assigned": "Teaching Practice",
+      "workload": 75
+    }
+  ],
+  "clinicalAreas": [
+    {
+      "id": "medical",
+      "name": "General Medical Ward",
+      "capacity": 8,
+      "occupied": 4,
+      "supervisor": "Dr. Sudha G."
+    },
+    {
+      "id": "surgical",
+      "name": "Surgical Wards (Male/Female)",
+      "capacity": 8,
+      "occupied": 3,
+      "supervisor": "Unassigned"
+    },
+    {
+      "id": "icu",
+      "name": "Intensive Care Unit (ICU)",
+      "capacity": 5,
+      "occupied": 4,
+      "supervisor": "Dr. Sandeep K."
+    },
+    {
+      "id": "community",
+      "name": "Urban/Rural Community Center",
+      "capacity": 10,
+      "occupied": 3,
+      "supervisor": "Prof. Ananya R."
+    },
+    {
+      "id": "maternity",
+      "name": "Labor Room & Maternity Ward",
+      "capacity": 6,
+      "occupied": 3,
+      "supervisor": "Mrs. Priya M."
+    },
+    {
+      "id": "specialty",
+      "name": "Cardiology & Specialty Area",
+      "capacity": 6,
+      "occupied": 3,
+      "supervisor": "Mrs. Latha V."
+    }
+  ],
+  "rotationPlan": [
+    {
+      "month": "JULY",
+      "theory": "Advanced Nursing Practice",
+      "clinicals": {
+        "medical": "4 WEEKS"
+      }
+    },
+    {
+      "month": "AUGUST",
+      "theory": "Nursing Education",
+      "clinicals": {
+        "surgical": "4 WEEKS"
+      }
+    },
+    {
+      "month": "SEPTEMBER",
+      "theory": "Nursing Research",
+      "clinicals": {
+        "icu": "4 WEEKS"
+      }
+    },
+    {
+      "month": "OCTOBER",
+      "theory": "Nursing Statistics",
+      "clinicals": {
+        "specialty": "4 WEEKS"
+      }
+    },
+    {
+      "month": "NOVEMBER",
+      "theory": "Nursing Management",
+      "clinicals": {
+        "community": "4 WEEKS"
+      }
+    },
+    {
+      "month": "DECEMBER",
+      "theory": "Seminar & Journal Club",
+      "clinicals": {
+        "seminar": "2 WEEKS"
+      }
+    },
+    {
+      "month": "JANUARY",
+      "theory": "Specialty Clinical",
+      "clinicals": {
+        "community": "4 WEEKS"
+      }
+    },
+    {
+      "month": "FEBRUARY",
+      "theory": "Dissertation (Proposal)",
+      "clinicals": {
+        "research": "4 WEEKS"
+      }
+    },
+    {
+      "month": "MARCH",
+      "theory": "Data Collection",
+      "clinicals": {
+        "maternity": "4 WEEKS",
+        "research": "4 WEEKS"
+      }
+    },
+    {
+      "month": "APRIL",
+      "theory": "Teaching Practice",
+      "clinicals": {
+        "teaching": "4 WEEKS"
+      }
+    },
+    {
+      "month": "MAY",
+      "theory": "Revision",
+      "clinicals": {}
+    },
+    {
+      "month": "JUNE",
+      "theory": "Examination",
+      "examSpanned": true
+    }
+  ],
+  "currentDate": "2026-07-17",
+  "selectedCompetencyStudent": ""
+}

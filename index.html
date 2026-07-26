@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Based Master Rotation Plan - M.Sc. Nursing Portal</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  
+  <!-- Premium Login Overlay Screen -->
+  <div id="login-overlay" class="login-overlay-container">
+    <div class="login-card-glow"></div>
+    <div class="login-card">
+      <div class="login-logo-container">
+        <div class="login-logo"><i class="fa-solid fa-graduation-cap"></i></div>
+      </div>
+      <h2>SRM NURSING PORTAL</h2>
+      <p class="login-subtitle">Sign in to manage academic master rotation plans</p>
+      
+      <div id="login-error-msg" class="login-error-alert" style="display: none;">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <span id="login-error-text">Incorrect login credentials.</span>
+      </div>
+      
+      <form id="login-form">
+        <div class="form-group">
+          <label for="login-email">Email Address</label>
+          <div class="input-with-icon">
+            <i class="fa-solid fa-envelope"></i>
+            <input type="email" id="login-email" placeholder="admin@srm.edu" value="admin@srm.edu" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <div class="input-with-icon">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="login-password" placeholder="••••••••" value="admin123" required>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">
+          <i class="fa-solid fa-right-to-bracket"></i> Sign In to Portal
+        </button>
+      </form>
+      <div class="login-credentials-hint">
+        <span>Demo Credentials: <code>admin@srm.edu</code> / <code>admin123</code></span>
+      </div>
+    </div>
+  </div>
+  
+  <div id="app-container" style="display: none;">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <div class="brand-info">
+          <h2>M.Sc. NURSING</h2>
+          <p>ACADEMIC PORTAL</p>
+        </div>
+      </div>
+      
+      <nav class="sidebar-menu">
+        <a href="#" class="menu-item" data-target="dashboard">
+          <i class="fa-solid fa-chart-line"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="menu-item active" data-target="rotation-plan">
+          <i class="fa-solid fa-calendar-check"></i>
+          <span>Master Rotation Plan</span>
+        </a>
+        <a href="#" class="menu-item" data-target="students">
+          <i class="fa-solid fa-user-graduate"></i>
+          <span>Students</span>
+        </a>
+        <a href="#" class="menu-item" data-target="clinical-areas">
+          <i class="fa-solid fa-hospital"></i>
+          <span>Clinical Areas</span>
+        </a>
+        <a href="#" class="menu-item" data-target="faculty">
+          <i class="fa-solid fa-chalkboard-user"></i>
+          <span>Faculty</span>
+        </a>
+        <a href="#" class="menu-item" data-target="competency">
+          <i class="fa-solid fa-bullseye"></i>
+          <span>Competency Tracker</span>
+        </a>
+        <a href="#" class="menu-item" data-target="attendance">
+          <i class="fa-solid fa-clipboard-user"></i>
+          <span>Attendance</span>
+        </a>
+        <a href="#" class="menu-item" data-target="dissertation">
+          <i class="fa-solid fa-file-invoice"></i>
+          <span>Dissertation</span>
+        </a>
+        <a href="#" class="menu-item" data-target="reports">
+          <i class="fa-solid fa-file-chart-column"></i>
+          <span>Reports</span>
+        </a>
+        <a href="#" class="menu-item" data-target="ai-analytics">
+          <i class="fa-solid fa-brain"></i>
+          <span>AI Analytics</span>
+        </a>
+        <a href="#" class="menu-item" data-target="settings">
+          <i class="fa-solid fa-sliders"></i>
+          <span>Settings</span>
+        </a>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <a href="#" class="menu-item logout-btn" id="logout-btn">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+    
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Top Premium Header Banner -->
+      <header class="main-header">
+        <div class="header-left">
+          <div class="ai-badge">
+            <i class="fa-solid fa-circle-nodes ai-pulse"></i>
+            <span>AI POWERED</span>
+          </div>
+          <h1>AI BASED MASTER ROTATION PLAN - M.Sc. NURSING</h1>
+          <p class="subtitle">Smart Scheduling &bull; Competency Tracking &bull; AI Driven Learning</p>
+          
+          <!-- Header Feature Pills -->
+          <div class="header-features">
+            <div class="feature-pill" title="Automatically creates balanced rotation plans">
+              <i class="fa-solid fa-calendar-alt"></i>
+              <div>
+                <strong>AI SCHEDULER</strong>
+                <span>Auto-creates plan</span>
+              </div>
+            </div>
+            <div class="feature-pill" title="Aligns postings with competencies and learning goals">
+              <i class="fa-solid fa-award"></i>
+              <div>
+                <strong>COMPETENCY MAPPING</strong>
+                <span>Aligns postings & goals</span>
+              </div>
+            </div>
+            <div class="feature-pill" title="Optimizes faculty, clinical areas and resources">
+              <i class="fa-solid fa-user-clock"></i>
+              <div>
+                <strong>SMART ALLOCATION</strong>
+                <span>Optimizes resources</span>
+              </div>
+            </div>
+            <div class="feature-pill" title="Tracks attendance, skills, performance and progress">
+              <i class="fa-solid fa-desktop"></i>
+              <div>
+                <strong>REAL TIME MONITORING</strong>
+                <span>Tracks attendance & skills</span>
+              </div>
+            </div>
+            <div class="feature-pill" title="Sends alerts for delays, shortages and pending competencies">
+              <i class="fa-solid fa-bell"></i>
+              <div>
+                <strong>AI ALERTS</strong>
+                <span>Instant delay warnings</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="header-right">
+          <!-- Beautiful Nurse illustration -->
+          <img src="/assets/nurse_illustration.png" alt="Nurse holding digital tablet" class="header-nurse-img">
+        </div>
+      </header>
+      
+      <!-- Dynamic Screen Containers -->
+      <div class="content-body">
+        
+        <!-- ==================== DASHBOARD VIEW ==================== -->
+        <section id="dashboard-view" class="view-screen hidden">
+          <div class="section-header">
+            <h2>Portal Overview & Metrics</h2>
+            <div class="academic-year-badge">Academic Year 2026 - 2027</div>
+          </div>
+          <div class="dashboard-banner">
+            <div class="banner-text">
+              <h3>Welcome to the Nursing Academic Portal</h3>
+              <p>The AI scheduler has generated the master rotation plan for 1st-year students with 94% resource optimization. No conflicts detected.</p>
+            </div>
+            <button class="btn btn-primary" onclick="switchTab('rotation-plan')">
+              <i class="fa-solid fa-calendar"></i> View Rotation Plan
+            </button>
+          </div>
+          <div class="overview-grid">
+            <!-- Dynamic KPI Cards -->
+            <div class="kpi-card">
+              <div class="kpi-icon primary"><i class="fa-solid fa-user-graduate"></i></div>
+              <div class="kpi-details">
+                <h3>Total Students</h3>
+                <p class="kpi-value">25</p>
+                <span class="kpi-sub">First Year M.Sc.</span>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon success"><i class="fa-solid fa-check-circle"></i></div>
+              <div class="kpi-details">
+                <h3>Average Competency</h3>
+                <p class="kpi-value">78%</p>
+                <span class="kpi-sub">+4% from last month</span>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon warning"><i class="fa-solid fa-user-clock"></i></div>
+              <div class="kpi-details">
+                <h3>Attendance Average</h3>
+                <p class="kpi-value">91.2%</p>
+                <span class="kpi-sub">22 Students present today</span>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon info"><i class="fa-solid fa-circle-exclamation"></i></div>
+              <div class="kpi-details">
+                <h3>Active AI Alerts</h3>
+                <p class="kpi-value alert-count-badge">4</p>
+                <span class="kpi-sub">Needs attention</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="dashboard-split-grid">
+            <div class="dashboard-card card-large">
+              <div class="card-header">
+                <h3>Current Placement Schedule</h3>
+                <span class="badge badge-success">Live Now</span>
+              </div>
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table class="data-table" id="current-postings-table">
+                    <thead>
+                      <tr>
+                        <th>Student Name</th>
+                        <th>Current Placement</th>
+                        <th>Supervisor</th>
+                        <th>Duration</th>
+                        <th>Progress</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="current-postings-list">
+                      <!-- Rendered by JS -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dashboard-card card-small">
+              <div class="card-header">
+                <h3>AI Assistant Notifications</h3>
+              </div>
+              <div class="card-body" id="dashboard-ai-suggestions">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- ==================== MASTER ROTATION PLAN VIEW ==================== -->
+        <section id="rotation-plan-view" class="view-screen">
+          <div class="section-header">
+            <h2>MASTER ROTATION PLAN ( FIRST YEAR M.Sc. NURSING )</h2>
+            <div class="action-buttons">
+              <button class="btn btn-outline" id="btn-reset-plan">
+                <i class="fa-solid fa-rotate-left"></i> Reset Plan
+              </button>
+              <button class="btn btn-primary" id="btn-trigger-ai-schedule">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> AI Re-Schedule
+              </button>
+            </div>
+          </div>
+          
+          <!-- Master Rotation Table Container -->
+          <div class="rotation-table-card">
+            <div class="table-responsive">
+              <table class="rotation-table" id="master-rotation-table">
+                <thead>
+                  <tr>
+                    <th>MONTH</th>
+                    <th>THEORY</th>
+                    <th>MEDICAL WARD</th>
+                    <th>SURGICAL WARD</th>
+                    <th>ICU</th>
+                    <th>COMMUNITY HEALTH</th>
+                    <th>MATERNITY</th>
+                    <th>SPECIALTY AREA</th>
+                    <th>RESEARCH / DISSERTATION</th>
+                    <th>TEACHING PRACTICE</th>
+                    <th>SEMINAR / JOURNAL CLUB</th>
+                  </tr>
+                </thead>
+                <tbody id="rotation-table-body">
+                  <!-- Rendered dynamically by JS with specific row/column alignments -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+          
+          <!-- Mid-Row Grid: Primary metrics from screenshot -->
+          <div class="widgets-row">
+            <!-- Student Summary -->
+            <div class="widget-card" id="widget-student-summary">
+              <h3>STUDENT SUMMARY</h3>
+              <div class="summary-list">
+                <div class="summary-item">
+                  <div class="summary-left">
+                    <div class="icon-circle primary"><i class="fa-solid fa-users"></i></div>
+                    <div class="summary-info">
+                      <h4>Total Students</h4>
+                    </div>
+                  </div>
+                  <span class="summary-val font-large">25</span>
+                </div>
+                
+                <div class="summary-item">
+                  <div class="summary-left">
+                    <div class="icon-circle success"><i class="fa-solid fa-user-check"></i></div>
+                    <div class="summary-info">
+                      <h4>Present</h4>
+                    </div>
+                  </div>
+                  <span class="summary-val text-success">22 <small>(88%)</small></span>
+                </div>
+                
+                <div class="summary-item">
+                  <div class="summary-left">
+                    <div class="icon-circle danger"><i class="fa-solid fa-user-xmark"></i></div>
+                    <div class="summary-info">
+                      <h4>Absent</h4>
+                    </div>
+                  </div>
+                  <span class="summary-val text-danger">3 <small>(12%)</small></span>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Competency Progress Donut Chart -->
+            <div class="widget-card" id="widget-competency-progress">
+              <h3>COMPETENCY PROGRESS</h3>
+              <div class="chart-container-donut">
+                <canvas id="competencyDonutChart"></canvas>
+                <div class="donut-center-label">
+                  <span class="donut-number">78%</span>
+                  <span class="donut-text">Overall</span>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Clinical Hours Completed Bar Chart -->
+            <div class="widget-card" id="widget-clinical-hours">
+              <h3>CLINICAL HOURS COMPLETED</h3>
+              <div class="chart-container-bar">
+                <canvas id="clinicalHoursBarChart"></canvas>
+              </div>
+            </div>
+            
+            <!-- Attendance Overview Line Chart -->
+            <div class="widget-card" id="widget-attendance-overview">
+              <h3>ATTENDANCE OVERVIEW</h3>
+              <div class="chart-container-line">
+                <canvas id="attendanceLineChart"></canvas>
+              </div>
+            </div>
+            
+            <!-- AI Alerts -->
+            <div class="widget-card" id="widget-ai-alerts">
+              <div class="card-header-flex">
+                <h3><i class="fa-solid fa-robot"></i> AI ALERTS</h3>
+                <span class="alert-badge pulse-red">Active</span>
+              </div>
+              <div class="alerts-list">
+                <div class="alert-item alert-danger">
+                  <i class="fa-solid fa-triangle-exclamation"></i>
+                  <div class="alert-content">
+                    <h4>Low Attendance</h4>
+                    <p>3 students below 80% attendance</p>
+                  </div>
+                </div>
+                <div class="alert-item alert-warning">
+                  <i class="fa-solid fa-circle-exclamation"></i>
+                  <div class="alert-content">
+                    <h4>Pending Competencies</h4>
+                    <p>5 students have pending skills</p>
+                  </div>
+                </div>
+                <div class="alert-item alert-info">
+                  <i class="fa-solid fa-clock"></i>
+                  <div class="alert-content">
+                    <h4>Dissertation Delay</h4>
+                    <p>2 students behind schedule</p>
+                  </div>
+                </div>
+                <div class="alert-item alert-success">
+                  <i class="fa-solid fa-user-shield"></i>
+                  <div class="alert-content">
+                    <h4>Faculty Workload</h4>
+                    <p>High workload in ICU</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Bottom Row Grid: More charts, trackers, actions -->
+          <div class="widgets-row">
+            <!-- Faculty Allocation Pie Chart -->
+            <div class="widget-card" id="widget-faculty-allocation">
+              <h3>FACULTY ALLOCATION</h3>
+              <div class="chart-container-pie">
+                <canvas id="facultyPieChart"></canvas>
+              </div>
+            </div>
+            
+            <!-- Clinical Area Occupancy Circular Gauges -->
+            <div class="widget-card" id="widget-clinical-occupancy">
+              <h3>CLINICAL AREA OCCUPANCY</h3>
+              <div class="occupancy-gauges-container">
+                <div class="occupancy-gauge-box">
+                  <div class="gauge-svg-container">
+                    <svg viewBox="0 0 36 36" class="circular-chart green">
+                      <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                      <path class="circle" stroke-dasharray="85, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                      <text x="18" y="20.35" class="percentage">85%</text>
+                    </svg>
+                  </div>
+                  <span>General Wards</span>
+                </div>
+                <div class="occupancy-gauge-box">
+                  <div class="gauge-svg-container">
+                    <svg viewBox="0 0 36 36" class="circular-chart green">
+                      <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                      <path class="circle" stroke-dasharray="90, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                      <text x="18" y="20.35" class="percentage">90%</text>
+                    </svg>
+                  </div>
+                  <span>ICU</span>
+                </div>
+                <div class="occupancy-gauge-box">
+                  <div class="gauge-svg-container">
+                    <svg viewBox="0 0 36 36" class="circular-chart orange">
+                      <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                      <path class="circle" stroke-dasharray="75, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                      <text x="18" y="20.35" class="percentage">75%</text>
+                    </svg>
+                  </div>
+                  <span>OT</span>
+                </div>
+                <div class="occupancy-gauge-box">
+                  <div class="gauge-svg-container">
+                    <svg viewBox="0 0 36 36" class="circular-chart orange">
+                      <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                      <path class="circle" stroke-dasharray="70, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                      <text x="18" y="20.35" class="percentage">70%</text>
+                    </svg>
+                  </div>
+                  <span>Community</span>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Dissertation Tracker Table -->
+            <div class="widget-card" id="widget-dissertation-tracker">
+              <h3>DISSERTATION TRACKER</h3>
+              <div class="table-responsive">
+                <table class="mini-table">
+                  <thead>
+                    <tr>
+                      <th>Stage</th>
+                      <th>Completed</th>
+                      <th>In Progress</th>
+                      <th>Pending</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Proposal Submission</td>
+                      <td class="text-center font-bold text-success">20%</td>
+                      <td class="text-center font-bold text-primary">60%</td>
+                      <td class="text-center font-bold text-muted">20%</td>
+                    </tr>
+                    <tr>
+                      <td>Ethical Approval</td>
+                      <td class="text-center font-bold text-success">40%</td>
+                      <td class="text-center font-bold text-primary">40%</td>
+                      <td class="text-center font-bold text-muted">20%</td>
+                    </tr>
+                    <tr>
+                      <td>Data Collection</td>
+                      <td class="text-center font-bold text-success">30%</td>
+                      <td class="text-center font-bold text-primary">50%</td>
+                      <td class="text-center font-bold text-muted">20%</td>
+                    </tr>
+                    <tr>
+                      <td>Data Analysis</td>
+                      <td class="text-center font-bold text-success">10%</td>
+                      <td class="text-center font-bold text-primary">60%</td>
+                      <td class="text-center font-bold text-muted">30%</td>
+                    </tr>
+                    <tr>
+                      <td>Report Writing</td>
+                      <td class="text-center font-bold text-success">10%</td>
+                      <td class="text-center font-bold text-primary">40%</td>
+                      <td class="text-center font-bold text-muted">50%</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            
+            <!-- Overall Performance Gauge (Semi-circle) -->
+            <div class="widget-card" id="widget-performance-index">
+              <h3>OVERALL PERFORMANCE INDEX</h3>
+              <div class="gauge-performance-container">
+                <div class="gauge-chart-wrapper">
+                  <canvas id="performanceGaugeChart"></canvas>
+                  <div class="gauge-needle-label">
+                    <span class="gauge-value">84%</span>
+                    <span class="gauge-status text-success">Good Performance</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Quick Actions -->
+            <div class="widget-card" id="widget-quick-actions">
+              <h3>QUICK ACTIONS</h3>
+              <div class="quick-actions-grid">
+                <button class="btn btn-card-action" onclick="triggerAIScheduleAnimation()">
+                  <i class="fa-solid fa-gears text-primary"></i>
+                  <span>Generate Rotation Plan</span>
+                </button>
+                <button class="btn btn-card-action" onclick="switchTab('faculty')">
+                  <i class="fa-solid fa-user-plus text-success"></i>
+                  <span>Allocate Faculty</span>
+                </button>
+                <button class="btn btn-card-action" onclick="switchTab('ai-analytics')">
+                  <i class="fa-solid fa-chart-pie text-info"></i>
+                  <span>View Analytics</span>
+                </button>
+                <button class="btn btn-card-action" onclick="exportDataReport()">
+                  <i class="fa-solid fa-file-export text-warning"></i>
+                  <span>Export Reports</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- ==================== STUDENTS VIEW ==================== -->
+        <section id="students-view" class="view-screen hidden">
+          <div class="section-header">
+            <h2>Student Directory</h2>
+            <button class="btn btn-primary" onclick="openStudentModal()">
+              <i class="fa-solid fa-user-plus"></i> Add New Student
+            </button>
+          </div>
+          <div class="filter-bar">
+            <div class="search-input">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" id="student-search" placeholder="Search by name, roll number, or current posting..." onkeyup="filterStudents()">
+            </div>
+            <select id="student-filter-posting" onchange="filterStudents()">
+              <option value="all">All Postings</option>
+              <option value="medical">Medical Ward</option>
+              <option value="surgical">Surgical Ward</option>
+              <option value="icu">ICU</option>
+              <option value="community">Community Health</option>
+              <option value="maternity">Maternity</option>
+              <option value="specialty">Specialty Area</option>
+            </select>
+            <select id="student-filter-status" onchange="filterStudents()">
+              <option value="all">All Statuses</option>
+              <option value="danger">Low Attendance (&lt;80%)</option>
+              <option value="pending-skills">Pending Competencies</option>
+              <option value="delay">Dissertation Delay</option>
+            </select>
+          </div>
+          <div class="table-card">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Roll No</th>
+                    <th>Name</th>
+                    <th>Current Placement</th>
+                    <th>Attendance</th>
+                    <th>Competency Progress</th>
+                    <th>Dissertation Stage</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="students-table-body">
+                  <!-- Rendered by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+        
+        <!-- ==================== CLINICAL AREAS VIEW ==================== -->
+        <section id="clinical-areas-view" class="view-screen hidden">
+          <div class="section-header">
+            <h2>Clinical Area Posting & Occupancy</h2>
+          </div>
+          <div class="clinical-areas-grid" id="clinical-areas-cards-container">
+            <!-- Clinical area cards loaded dynamically by JS -->
+          </div>
+        </section>
+        
+        <!-- ==================== FACULTY VIEW ==================== -->
+        <section id="faculty-view" class="view-screen hidden">
+          <div class="section-header">
+            <h2>Faculty Roster & Allocation</h2>
+            <button class="btn btn-primary" onclick="openFacultyModal()">
+              <i class="fa-solid fa-plus"></i> Add Faculty
+            </button>
+          </div>
+          
+          <div class="faculty-split-layout">
+            <div class="table-card card-large">
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Specialization</th>
+                      <th>Assigned Area</th>
+                      <th>Workload</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="faculty-table-body">
+                    <!-- Rendered by JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            
+            <div class="widget-card card-small shadow-sm">
+              <h3>Optimize Faculty Allocation</h3>
+              <p class="info-text">Configure constraints to balance clinical tutoring ratios. AI scheduler auto-allocates based on these priorities.</p>
+              
+              <form class="settings-form" onsubmit="event.preventDefault(); optimizeFacultyAllocation();">
+                <div class="form-group">
+                  <label for="fac-ratio">Student-to-Teacher Max Ratio</label>
+                  <input type="number" id="fac-ratio" value="8" min="1" max="20">
+                </div>
+                <div class="form-group">
+                  <label for="fac-priority">Optimization Priority</label>
+                  <select id="fac-priority">
+                    <option value="workload">Equal Workload Balance</option>
+                    <option value="specialty">Specialization Match</option>
+                    <option value="occupancy">Clinical Area Occupancy Density</option>
+                  </select>
+                </div>
+                <div class="checkbox-group">
+                  <input type="checkbox" id="fac-auto-reassign" checked>
+                  <label for="fac-auto-reassign">Auto-reassign underworked faculty</label>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                  <i class="fa-solid fa-calculator"></i> Run Workload Optimization
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
+        
+        <!-- ==================== COMPETENCY TRACKER VIEW ==================== -->
+        <section id="competency-view" class="view-screen hidden">
+          <div class="section-header">
+            <h2>M.Sc. Competency Tracker</h2>
+            <div class="filter-actions">
+              <select id="competency-student-select" onchange="loadCompetencyProgressForStudent()">
+                <!-- Loaded by JS -->
+              </select>
+            </div>
+          </div>
+          
+          <div class="competency-dashboard">
+            <div class="competency-summary-metrics">
+              <div class="metric-block">
+                <span class="label">Competency Status</span>
+                <span class="value" id="comp-student-percent">78%</span>
+                <div class="progress-bar-container"><div class="progress-bar-fill" id="comp-student-bar" style="width: 78%"></div></div>
+              </div>
+              <div class="metric-block">
+                <span class="label">Skills Checked Off</span>
+                <span class="value" id="comp-student-checked">12 / 15</span>
+              </div>
+              <div class="metric-block">
+                <span class="label">Active Clinic Area</span>
+                <span class="value" id="comp-student-clinic">ICU</span>
+              </div>
+            </div>
+            
+            <div class="competency-cards-container" id="competency-checklist-container">
+              <!-- Rendered dynamically by JS -->
+            </div>
+          </div>
+        </section>
+        
+        <!-- ==================== ATTENDANCE VIEW ==================== -->
+        <section id="attendance-view" class="view-screen hidden">
+          <div class="section-header">
+            <h2>Clinical Attendance Log</h2>
+            <div class="date-picker-box">
+              <label for="attendance-date">Date:</label>
+              <input type="date" id="attendance-date" onchange="loadAttendanceForDate()">
+            </div>
+          </div>
+          
+          <div class="attendance-dashboard">
+            <div class="table-card">
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Roll No</th>
+                      <th>Student Name</th>
+                      <th>Current Clinical Area</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="attendance-table-body">
+                    <!-- Rendered dynamically by JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- ==================== DISSERTATION VIEW ==================== -->
+        <section id="dissertation-view" class="view-screen hidden">
+          <div class="section-header">
+            <h2>Dissertation Tracker (Research Projects)</h2>
+          </div>
+          <div class="table-card">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Roll No</th>
+                    <th>Student Name</th>
+                    <th>Research Topic</th>
+                    <th>Guide Name</th>
+                    <th>Current Milestone</th>
+                    <th>Progress</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="dissertation-table-body">
+                  <!-- Rendered dynamically by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+        
+        <!-- ==================== REPORTS VIEW ==================== -->
+        <section id="reports-view" class="view-screen hidden">
+          <div class="section-header">
+            <h2>Academic & Clinical Reports</h2>
+          </div>
+          <div class="reports-grid">
+            <div class="report-card">
+              <i class="fa-solid fa-file-invoice-dollar text-primary"></i>
+              <h3>Master Rotation Plan Report</h3>
+              <p>Export the complete 12-month clinical posting rotation layout as PDF or Excel sheet.</p>
+              <button class="btn btn-outline" onclick="exportReport('rotation')"><i class="fa-solid fa-download"></i> Export PDF</button>
+            </div>
+            
+            <div class="report-card">
+              <i class="fa-solid fa-users-viewfinder text-success"></i>
+              <h3>Student Clinical Attendance Roster</h3>
+              <p>Detailed attendance reports categorized by departments, student names, or specific date ranges.</p>
+              <button class="btn btn-outline" onclick="exportReport('attendance')"><i class="fa-solid fa-download"></i> Export CSV</button>
+            </div>
+            
+            <div class="report-card">
+              <i class="fa-solid fa-award text-info"></i>
+              <h3>Competency Accomplishment Summary</h3>
+              <p>Download full cohort clinical competencies matrix including verification timestamps and signatures.</p>
+              <button class="btn btn-outline" onclick="exportReport('competency')"><i class="fa-solid fa-download"></i> Export Excel</button>
+            </div>
+            
+            <div class="report-card">
+              <i class="fa-solid fa-microscope text-warning"></i>
+              <h3>Dissertation Status Report</h3>
+              <p>M.Sc. research dissertation milestone completion metrics, delays list, and pending ethics approvals.</p>
+              <button class="btn btn-outline" onclick="exportReport('dissertation')"><i class="fa-solid fa-download"></i> Export Report</button>
+            </div>
+          </div>
+        </section>
+        
+        <!-- ==================== AI ANALYTICS VIEW ==================== -->
+        <section id="ai-analytics-view" class="view-screen hidden">
+          <div class="section-header">
+            <h2>AI Smart Optimization Analytics</h2>
+          </div>
+          <div class="ai-analytics-grid">
+            <div class="analytics-row">
+              <div class="analytics-card">
+                <h3>Postings Workload Index (Forecast)</h3>
+                <p class="description">AI predicts clinical ward density trends for the upcoming quarter based on current hospital admissions and student allocations.</p>
+                <div class="chart-container-large">
+                  <canvas id="analyticsWorkloadChart"></canvas>
+                </div>
+              </div>
+            </div>
+            
+            <div class="analytics-row-split">
+              <div class="analytics-card">
+                <h3>AI Recommendation Engine</h3>
+                <div class="recs-list" id="ai-recs-engine-list">
+                  <!-- JS Rendered recommendation items -->
+                </div>
+              </div>
+              
+              <div class="analytics-card">
+                <h3>Scheduling Constraints Config</h3>
+                <form class="settings-form" onsubmit="event.preventDefault(); applySchedulingConstraints();">
+                  <div class="checkbox-group">
+                    <input type="checkbox" id="const-holidays" checked>
+                    <label for="const-holidays">Respect Official University Holidays</label>
+                  </div>
+                  <div class="checkbox-group">
+                    <input type="checkbox" id="const-split-duty" checked>
+                    <label for="const-split-duty">Restrict night shifts to max 1 consecutive week</label>
+                  </div>
+                  <div class="checkbox-group">
+                    <input type="checkbox" id="const-ratio" checked>
+                    <label for="const-ratio">Maintain Tutor-Student ratio (min 1:10)</label>
+                  </div>
+                  <div class="form-group">
+                    <label for="const-consecutive">Max Consecutive Weeks per Posting</label>
+                    <input type="number" id="const-consecutive" value="4" min="2" max="8">
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-block"><i class="fa-solid fa-save"></i> Save Scheduling Constraints</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- ==================== SETTINGS VIEW ==================== -->
+        <section id="settings-view" class="view-screen hidden">
+          <div class="section-header">
+            <h2>System Settings & Configurations</h2>
+          </div>
+          <div class="settings-container">
+            <div class="settings-card">
+              <h3>General Configuration</h3>
+              <form class="settings-form" onsubmit="event.preventDefault(); alert('General settings updated successfully.');">
+                <div class="form-group">
+                  <label for="set-academic-year">Academic Year</label>
+                  <input type="text" id="set-academic-year" value="2026 - 2027">
+                </div>
+                <div class="form-group">
+                  <label for="set-institution">Institution Name</label>
+                  <input type="text" id="set-institution" value="SRM College of Nursing">
+                </div>
+                <div class="form-group">
+                  <label for="set-program">Academic Program</label>
+                  <input type="text" id="set-program" value="M.Sc. Nursing (First Year)">
+                </div>
+                <button type="submit" class="btn btn-primary">Save Config</button>
+              </form>
+            </div>
+            
+            <div class="settings-card">
+              <h3>Application Display</h3>
+              <div class="theme-switch-container">
+                <span>Theme Mode</span>
+                <button class="btn btn-outline" id="theme-toggle-btn" onclick="toggleDarkMode()">
+                  <i class="fa-solid fa-moon"></i> Toggle Dark Mode
+                </button>
+              </div>
+              <div class="system-reset-box">
+                <h4 class="text-danger">Danger Zone</h4>
+                <p>Clears local edits and resets the Master Rotation Plan database to default values.</p>
+                <button class="btn btn-danger" onclick="resetSystemDatabase()"><i class="fa-solid fa-trash-can"></i> Force Factory Reset</button>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+      </div>
+    </main>
+    
+  </div>
+  
+  <!-- ==================== MODALS ==================== -->
+  
+  <!-- Student Add/Edit Modal -->
+  <div class="modal-overlay" id="student-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="student-modal-title">Add Student</h3>
+        <button class="modal-close" onclick="closeStudentModal()">&times;</button>
+      </div>
+      <form id="student-form" onsubmit="saveStudent(event)">
+        <input type="hidden" id="student-form-index">
+        <div class="form-group">
+          <label for="student-name">Full Name</label>
+          <input type="text" id="student-name" required>
+        </div>
+        <div class="form-group">
+          <label for="student-roll">Roll Number</label>
+          <input type="text" id="student-roll" required>
+        </div>
+        <div class="form-group">
+          <label for="student-posting">Current Placement</label>
+          <select id="student-posting">
+            <option value="Medical Ward">Medical Ward</option>
+            <option value="Surgical Ward">Surgical Ward</option>
+            <option value="ICU">ICU</option>
+            <option value="Community Health">Community Health</option>
+            <option value="Maternity">Maternity</option>
+            <option value="Specialty Area">Specialty Area</option>
+            <option value="Research">Research/Dissertation</option>
+            <option value="Teaching Practice">Teaching Practice</option>
+            <option value="Unassigned">Unassigned</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="student-attendance">Attendance (%)</label>
+          <input type="number" id="student-attendance" min="0" max="100" required>
+        </div>
+        <div class="form-group">
+          <label for="student-dissertation">Dissertation Stage</label>
+          <select id="student-dissertation">
+            <option value="Proposal Submission">Proposal Submission</option>
+            <option value="Ethical Approval">Ethical Approval</option>
+            <option value="Data Collection">Data Collection</option>
+            <option value="Data Analysis">Data Analysis</option>
+            <option value="Report Writing">Report Writing</option>
+          </select>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeStudentModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Faculty Add/Edit Modal -->
+  <div class="modal-overlay" id="faculty-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="faculty-modal-title">Add Faculty Member</h3>
+        <button class="modal-close" onclick="closeFacultyModal()">&times;</button>
+      </div>
+      <form id="faculty-form" onsubmit="saveFaculty(event)">
+        <input type="hidden" id="faculty-form-index">
+        <div class="form-group">
+          <label for="fac-form-name">Faculty Name</label>
+          <input type="text" id="fac-form-name" required>
+        </div>
+        <div class="form-group">
+          <label for="fac-form-specialization">Specialization</label>
+          <input type="text" id="fac-form-specialization" placeholder="e.g., Critical Care Nursing, Obstetrics" required>
+        </div>
+        <div class="form-group">
+          <label for="fac-form-posting">Assigned Ward / Clinical Area</label>
+          <select id="fac-form-posting">
+            <option value="Medical Ward">Medical Ward</option>
+            <option value="Surgical Ward">Surgical Ward</option>
+            <option value="ICU">ICU</option>
+            <option value="Community Health">Community Health</option>
+            <option value="Maternity">Maternity</option>
+            <option value="Specialty Area">Specialty Area</option>
+            <option value="Research">Research / Dissertation</option>
+            <option value="Teaching Practice">Teaching Practice</option>
+            <option value="Unassigned">Unassigned</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="fac-form-workload">Current Workload (%)</label>
+          <input type="number" id="fac-form-workload" min="0" max="150" value="80" required>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeFacultyModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Faculty</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- AI Generating Overlay Loader -->
+  <div class="modal-overlay" id="ai-loading-overlay" style="display: none; align-items: center; justify-content: center; z-index: 9999;">
+    <div class="ai-loading-card" style="background: var(--bg-card); padding: 30px; border-radius: var(--radius-md); box-shadow: var(--shadow-lg); text-align: center; max-width: 450px; width: 90%;">
+      <div class="ai-loading-icon-wrapper" style="font-size: 50px; color: var(--primary-light); margin-bottom: 20px; animation: pulse 1.5s infinite;">
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+      </div>
+      <h3 style="margin-bottom: 10px;">AI Scheduler Optimization</h3>
+      <p id="ai-loading-step-text" style="color: var(--text-muted); font-size: 14px; margin-bottom: 20px; height: 40px; display: flex; align-items: center; justify-content: center;">Analyzing student clinical ratios...</p>
+      
+      <!-- Progress Bar -->
+      <div class="progress-bar-container" style="background: var(--border-color); height: 10px; border-radius: 5px; overflow: hidden; margin-bottom: 10px;">
+        <div id="ai-loading-progress-bar" style="background: var(--primary-light); height: 100%; width: 0%; transition: width 0.2s linear;"></div>
+      </div>
+      <span id="ai-loading-progress-percent" style="font-weight: bold; color: var(--primary);">0%</span>
+    </div>
+  </div>
+
+  <!-- Custom Alert Banner -->
+  <div id="custom-toast" class="toast-message" style="display:none;">
+    <i class="fa-solid fa-check-circle toast-icon"></i>
+    <span id="toast-text">Update completed!</span>
+  </div>
+
+  <!-- Main JavaScript -->
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
